@@ -1,3 +1,4 @@
+import { makeDuels } from './duels.mjs';
 import { createArena } from './arena.mjs';
 import { createServer } from 'node:http';
 import { DatabaseSync } from 'node:sqlite';
@@ -331,12 +332,18 @@ function needUser(request) {
   return user;
 }
 
+const duel = makeDuels(db, RequestError);
 const arena = createArena(db, RequestError);
 
 async function handleApi(request, response, pathname) {
   const method = request.method;
   if (method !== 'GET') validateWrite(request);
 
+  if (pathname.startsWith('/api/duels/') && ['GET','POST'].includes(method)) {
+    const user = needUser(request);
+    const body = method === 'POST' ? await readJson(request) : null;
+    return json(response, 200, duel(pathname.slice(11), user, body));
+  }
   if (pathname === '/api/connect4' && ['GET', 'POST'].includes(method)) {
     const user = needUser(request);
     const input = method === 'POST' ? await readJson(request) : null;
@@ -479,12 +486,14 @@ async function serveStatic(request, response, pathname) {
   }
 
   headers(response, contentType);
+  const gamePage = playPath && pathname.startsWith('/play/games/');
+  if (gamePage) response.setHeader('X-Frame-Options','SAMEORIGIN');
   response.setHeader(
     'Content-Security-Policy',
     "default-src 'self'; script-src 'self'; style-src 'self'" +
       (playPath ? " 'unsafe-inline'" : '') +
       "; img-src 'self' data:; media-src 'self' blob:; object-src 'none'; " +
-      "base-uri 'none'; form-action 'self'; frame-ancestors 'none'; worker-src 'none'"
+      "base-uri 'none'; form-action 'self'; frame-ancestors " + (gamePage ? "'self'" : "'none'") + "; worker-src 'none'"
   );
   response.writeHead(200, { 'Content-Length': file.length });
   response.end(request.method === 'HEAD' ? undefined : file);

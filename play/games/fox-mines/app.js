@@ -63,6 +63,11 @@ Game.prototype.bindEvents = function () {
       if(flagMode){that.toggleFlag(target);return;}
       if(!target.isMasked||target.isFlagged)return;
       that.ensureFirstSafe(target);
+      if(window.duelSeed && that.lockUntil>Date.now())return;
+      if(window.duelSeed && target.isBomb){
+        that.toggleFlag(target);that.lockUntil=Date.now()+5000;
+        that.updateFeedback('触雷，暂停五秒。');return;
+      }
       that.moveIt();target.reveal();
       if(target.mine_count===0&&!target.isBomb)that.revealNeighbors(target);
       that.updateFeedback(target.getAttribute('aria-label')+'。慢慢观察下一步。');

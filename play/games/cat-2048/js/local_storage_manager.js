@@ -23,7 +23,7 @@ function LocalStorageManager() {
   this.gameStateKey     = "animalArcade.cat2048.gameState";
 
   var supported = this.localStorageSupported();
-  this.storage = supported ? window.localStorage : window.fakeStorage;
+  this.storage = window.duelSeed ? window.fakeStorage : supported ? window.localStorage : window.fakeStorage;
 }
 
 LocalStorageManager.prototype.localStorageSupported = function () {
