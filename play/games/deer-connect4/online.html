@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>岛主联机 · 小鹿四子棋</title><link rel="stylesheet" href="style.css"><script defer src="online.js"></script></head>
+<body><main class="aa-shell"><nav class="aa-nav"><a href="./">← 回到四子棋</a><a href="/">岛主登录</a></nav>
+<header class="aa-heading"><img class="animal-avatar" src="../../assets/animals/deer.svg" alt=""><h1>小鹿四子棋 · 联机</h1></header>
+<section class="aa-card"><p class="aa-status" id="status" role="status">正在连接…</p>
+<div id="lobby" hidden class="aa-toolbar"><button class="aa-action primary" id="create">创建房间</button>
+<label>房间码 <input id="code" maxlength="8" autocomplete="off"></label><button class="aa-action" id="join">加入房间</button></div>
+<div id="room" hidden><p id="details"></p><div class="column-buttons" id="columns"></div><div class="aa-board" id="board"></div>
+<div class="aa-score"><button class="aa-action" id="rematch" hidden>再来一局</button><button id="closeRoom" class="aa-action">结束房间</button></div></div>
+<p role="alert" id="error"></p></section></main></body></html>

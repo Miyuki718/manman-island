@@ -1,3 +1,4 @@
+import { createArena } from './arena.mjs';
 import { createServer } from 'node:http';
 import { DatabaseSync } from 'node:sqlite';
 import { createHash, randomBytes, scrypt, timingSafeEqual } from 'node:crypto';
@@ -330,9 +331,17 @@ function needUser(request) {
   return user;
 }
 
+const arena = createArena(db, RequestError);
+
 async function handleApi(request, response, pathname) {
   const method = request.method;
   if (method !== 'GET') validateWrite(request);
+
+  if (pathname === '/api/connect4' && ['GET', 'POST'].includes(method)) {
+    const user = needUser(request);
+    const input = method === 'POST' ? await readJson(request) : null;
+    return json(response, 200, arena(user, input));
+  }
 
   if (method === 'GET' && pathname === '/api/session') {
     return json(response, 200, {
