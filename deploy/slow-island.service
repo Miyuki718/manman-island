@@ -1,0 +1,26 @@
+[Unit]
+Description=Slow Island Room
+After=network.target
+
+[Service]
+Type=simple
+User=slow-island
+Group=slow-island
+WorkingDirectory=/opt/slow-island
+StateDirectory=slow-island
+StateDirectoryMode=0700
+EnvironmentFile=/etc/slow-island.env
+Environment=NODE_ENV=production
+Environment=ROOM_PORT=8793
+Environment=ROOM_DB_PATH=/var/lib/slow-island/room.sqlite
+ExecStart=/usr/bin/node /opt/slow-island/server.mjs
+Restart=on-failure
+RestartSec=5s
+UMask=0077
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectHome=yes
+ProtectSystem=strict
+
+[Install]
+WantedBy=multi-user.target

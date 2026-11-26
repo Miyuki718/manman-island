@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f3e9">
+  <meta name="robots" content="noindex, nofollow">
+  <title>两个人的岛 · 慢慢岛</title>
+  <link rel="icon" href="/assets/cat.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/room.css">
+  <script src="/room.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <div class="page">
+    <header class="masthead">
+      <a href="/" class="wordmark">
+        <img src="/assets/cat.svg" alt="" width="40" height="40">
+        <span>慢慢岛</span>
+      </a>
+      <div id="account-actions" class="account-actions" hidden>
+        <span id="current-user" class="account-name"></span>
+        <button type="button" id="preview-guest" class="button quiet">访客视角</button>
+        <button type="button" id="logout" class="button quiet">退出</button>
+      </div>
+    </header>
+    <main id="main">
+      <p id="startup" class="feedback" role="status">正在打开小岛…</p>
+      <section class="entry" id="entry" aria-labelledby="welcome-title" hidden>
+        <div class="welcome">
+          <div class="welcome-copy">
+            <p class="eyebrow">慢慢岛 · 岛屿日记</p>
+            <h1 id="welcome-title">两个人的岛</h1>
+            <p>有空就来玩一会儿，<br>把想说的话留在岛上。</p>
+          </div>
+          <img class="island-art" src="/assets/island.svg" alt="几只小动物在岛上玩耍" width="660" height="460" fetchpriority="high">
+        </div>
+
+        <div class="entry-panel">
+          <section id="sign-in-panel" aria-labelledby="login-title" hidden>
+            <div class="panel-heading">
+              <h2 id="login-title" tabindex="-1">回到岛上</h2>
+              <p>用你的小岛账号登录。</p>
+            </div>
+            <form id="login-form" class="form-stack">
+              <label>小岛账号
+                <select name="username" autocomplete="username" required>
+                  <option value="one">账号一</option>
+                  <option value="two">账号二</option>
+                </select>
+              </label>
+              <label>密码
+                <input type="password" name="password" autocomplete="current-password" spellcheck="false" required>
+              </label>
+              <button class="button primary" type="submit">登岛 <span aria-hidden="true">↗</span></button>
+              <p id="login-feedback" class="feedback" role="status" hidden></p>
+            </form>
+          </section>
+
+          <div class="visitor-choice">
+            <button id="guest-entry" type="button" class="button quiet all-games">访客浏览 <span aria-hidden="true">↗</span></button>
+            <p>玩玩小游戏，看看岛主公开分享的留言。</p>
+          </div>
+
+          <section id="setup-panel" aria-labelledby="setup-title" hidden>
+            <div class="panel-heading">
+              <h2 id="setup-title" tabindex="-1">准备两把钥匙</h2>
+              <p>为你们各建一个账号，密码至少 12 个字符。</p>
+            </div>
+            <form id="setup-form" class="form-stack">
+              <fieldset>
+                <legend>账号一</legend>
+                <label>岛上昵称
+                  <input type="text" name="nameOne" autocomplete="off" maxlength="24" required>
+                </label>
+                <label>新密码
+                  <input type="password" name="passwordOne" minlength="12" maxlength="128" autocomplete="new-password" spellcheck="false" required>
+                </label>
+              </fieldset>
+              <fieldset>
+                <legend>账号二</legend>
+                <label>岛上昵称
+                  <input type="text" name="nameTwo" autocomplete="off" maxlength="24" required>
+                </label>
+                <label>新密码
+                  <input type="password" name="passwordTwo" minlength="12" maxlength="128" autocomplete="new-password" spellcheck="false" required>
+                </label>
+              </fieldset>
+              <button class="button primary" type="submit">创建两个账号 <span aria-hidden="true">↗</span></button>
+              <p id="setup-feedback" class="feedback" role="status" hidden></p>
+            </form>
+          </section>
+        </div>
+      </section>
+
+      <section id="room" aria-labelledby="room-title" hidden>
+        <div class="room-hero">
+          <div class="room-hero-copy">
+            <p class="eyebrow">两个人的小岛</p>
+            <h1 id="room-title" tabindex="-1">欢迎回来，<span id="welcome-name"></span></h1>
+            <p>留一句话，或者挑个小游戏慢慢玩。</p>
+            <div class="quick-links">
+              <a href="#letters" class="button primary">给对方留言 <span aria-hidden="true">↓</span></a>
+              <a href="/play/" class="button quiet">去游戏屋 <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+          <img src="/assets/island.svg" alt="" width="660" height="460">
+        </div>
+
+        <div class="room-grid">
+          <section id="letters" class="room-panel letters" aria-labelledby="letters-title">
+            <div class="panel-heading">
+              <p class="eyebrow">给彼此的话</p>
+              <h2 id="letters-title">小岛邮筒</h2>
+            </div>
+            <form id="message-form" class="form-stack">
+              <label for="message-text" class="visually-hidden">写留言</label>
+              <textarea name="text" id="message-text" rows="4" placeholder="今天有话想跟你说……" required maxlength="500" aria-describedby="message-count"></textarea>
+              <div class="message-toolbar">
+                <label class="visibility-label">谁能看到
+                  <select id="message-visibility" name="visibility">
+                    <option value="private" selected>私密 · 仅两位岛主</option>
+                    <option value="public">公开 · 访客可见</option>
+                  </select>
+                </label>
+                <span id="message-count">0 / 500</span>
+                <button class="button primary" type="submit">投进邮筒 <span aria-hidden="true">↗</span></button>
+              </div>
+              <p id="public-note-reminder" class="feedback" hidden>访客会看到留言内容和你的岛上昵称。</p>
+              <p id="message-feedback" class="feedback" role="status" hidden></p>
+            </form>
+            <div class="inbox-head">
+              <h3>岛上的留言</h3>
+              <button class="button quiet small" id="refresh-messages" type="button">刷新</button>
+            </div>
+            <p id="inbox-feedback" class="feedback" role="status" hidden></p>
+            <div id="message-empty" class="empty-state" hidden>
+              <img src="/assets/rabbit.svg" alt="" width="62" height="62">
+              <p>邮筒还是空的。<br>写下今天的第一张留言吧。</p>
+            </div>
+            <ol id="message-list" class="message-list" aria-label="岛上的留言"></ol>
+          </section>
+
+          <section class="room-panel games" aria-labelledby="games-title">
+            <div class="panel-heading">
+              <p class="eyebrow">一起消磨时光</p>
+              <h2 id="games-title">小岛游戏屋</h2>
+              <p>14 款小游戏，电脑和手机都能玩。</p>
+            </div>
+            <div class="game-links">
+              <a href="/play/games/cat-2048/" class="game-link peach">
+                <img src="/assets/cat.svg" alt="" width="68" height="68">
+                <span><strong>猫猫 2048</strong><small>数字合成</small></span>
+                <span class="game-arrow" aria-hidden="true">↗</span>
+              </a>
+              <a href="/play/games/hamster-memory/" class="game-link wheat">
+                <img src="/assets/hamster.svg" alt="" width="68" height="68">
+                <span><strong>仓鼠翻翻乐</strong><small>记忆翻牌</small></span>
+                <span class="game-arrow" aria-hidden="true">↗</span>
+              </a>
+              <a href="/play/games/deer-connect4/" class="game-link sage">
+                <img src="/assets/deer.svg" alt="" width="68" height="68">
+                <span><strong>小鹿四子棋</strong><small>同屏双人</small></span>
+                <span class="game-arrow" aria-hidden="true">↗</span>
+              </a>
+            </div>
+            <a href="/play/" class="button quiet all-games">看全部游戏 <span aria-hidden="true">↗</span></a>
+            <p class="game-note">同屏双人游戏请用同一台设备轮流操作。</p>
+          </section>
+        </div>
+      </section>
+      <section id="guest" aria-labelledby="guest-title" hidden>
+        <div class="room-hero">
+          <div class="room-hero-copy">
+            <p class="eyebrow">访客视角</p>
+            <h1 id="guest-title" tabindex="-1">来岛上坐坐</h1>
+            <p>玩几个小游戏，读读岛主分享的留言。</p>
+            <div class="quick-links">
+              <a href="#public-letters" class="button primary">读公开留言 <span aria-hidden="true">↓</span></a>
+              <button id="guest-back" type="button" class="button quiet">岛主登录</button>
+            </div>
+          </div>
+          <img src="/assets/island.svg" alt="" width="660" height="460">
+        </div>
+        <div class="room-grid">
+          <section id="public-letters" class="room-panel letters" aria-labelledby="guest-letters-title">
+            <div class="public-heading">
+              <div class="panel-heading">
+                <p class="eyebrow">公开分享</p>
+                <h2 id="guest-letters-title">小岛来信</h2>
+              </div>
+              <button class="button quiet small" id="refresh-public-messages" type="button">刷新</button>
+            </div>
+            <p id="guest-feedback" class="feedback" role="status" hidden></p>
+            <div id="public-message-empty" class="empty-state" hidden>
+              <img src="/assets/rabbit.svg" alt="" width="62" height="62">
+              <p>岛主还没有分享公开留言。</p>
+            </div>
+            <ol id="public-message-list" class="message-list" aria-label="公开留言"></ol>
+          </section>
+          <section class="room-panel games" aria-labelledby="guest-games-title">
+            <div class="panel-heading">
+              <p class="eyebrow">小岛上的游戏</p>
+              <h2 id="guest-games-title">游戏屋</h2>
+              <p id="guest-games-note">14 款小游戏，电脑和手机都能玩。</p>
+            </div>
+            <div class="game-links">
+              <a href="/play/games/cat-2048/" class="game-link peach">
+                <img src="/assets/cat.svg" alt="" width="68" height="68">
+                <span><strong>猫猫 2048</strong><small>数字合成</small></span>
+                <span class="game-arrow" aria-hidden="true">↗</span>
+              </a>
+              <a href="/play/games/hamster-memory/" class="game-link wheat">
+                <img src="/assets/hamster.svg" alt="" width="68" height="68">
+                <span><strong>仓鼠翻翻乐</strong><small>记忆翻牌</small></span>
+                <span class="game-arrow" aria-hidden="true">↗</span>
+              </a>
+              <a href="/play/games/deer-connect4/" class="game-link sage">
+                <img src="/assets/deer.svg" alt="" width="68" height="68">
+                <span><strong>小鹿四子棋</strong><small>同屏双人</small></span>
+                <span class="game-arrow" aria-hidden="true">↗</span>
+              </a>
+            </div>
+            <a href="/play/" class="button quiet all-games">看全部游戏 <span aria-hidden="true">↗</span></a>
+            <p class="game-note">同屏双人游戏请用同一台设备轮流操作。</p>
+          </section>
+        </div>
+      </section>
+    </main>
+    <footer>慢慢岛 · 两个人的岛</footer>
+  </div>
+</body>
+</html>
+
+
+
+
