@@ -7,7 +7,7 @@ const modes={
  'otter-slide':['水獭滑块','还原相同拼图，比完成用时。'],
  'owl-sudoku':['猫头鹰数独','独立完成同一道数独，比完成用时。'],
  'fox-mines':['狐狸扫雷','同图探索，触雷暂停五秒，先找到所有安全格获胜。'],
- 'raccoon-music':['浣熊小乐队','同一段十六拍乐谱，比命中拍数。'],
+ 'raccoon-music':['浣熊小乐队','同一段十六拍乐谱，比命中拍数，同分比最高连击。'],
  'hamster-memory':['仓鼠翻翻乐','轮流翻两张牌，配对得分并继续，七对牌全部翻开后结算。'],
  'panda-reversi':['熊猫黑白棋','黑先白后，无棋可下时跳过，终盘子多者胜。'],
  'pig-go':['猪猪围棋','黑先白后，先提五子获胜。连续停着按提子数结算。'],
@@ -53,7 +53,7 @@ function render(){
  const low=race||game==='rabbit-sokoban';
  const values=scores.map(n=>n??(low?Infinity:0));
  const result=values[0]===values[1]?'平局':(low?values[me]<values[1-me]:values[me]>values[1-me])?'你获胜了':'对方获胜';
- const format=n=>n===null?'—':race?(n/1000).toFixed(1)+'秒':game==='cat-2048'?Math.floor(n/10000000)+' / '+n%10000000:n;
+ const format=n=>n===null?'—':game==='raccoon-music'?Math.floor(n/100)+'拍 / '+n%100+'连击':race?(n/1000).toFixed(1)+'秒':game==='cat-2048'?Math.floor(n/10000000)+' / '+n%10000000:n;
  $('status').textContent='房间码 '+room.code+' · '+(ended?result:!active?(room.start?'倒数 '+Math.ceil((room.start-now)/1000):'等待双方准备'):room.shared?(room.turn===me?'轮到你':'等待对方'):(room.done[me]?'已交卷':room.remaining?'剩余 '+Math.max(0,Math.ceil(room.remaining-(now-room.start)/1000))+' 秒':'挑战中'))+' · 你 '+format(scores[me])+' / 对方 '+format(scores[1-me]);
  if(active&&room.shared){drawBoard();return;}
  if(active&&!ended&&!room.done[me]&&!loaded){loaded=room.code;best=scores[me];frame.src='../games/'+game+'/?duelSeed='+room.seed;frame.hidden=false;}
